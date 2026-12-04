@@ -548,11 +548,7 @@ public class ExchangeRatesClient : HttpClient
 #if NETSTANDARD2_1 || NET5_0_OR_GREATER
 		await
 #endif
-			using var stream = await response.Content.ReadAsStreamAsync(
-#if NET5_0_OR_GREATER
-				cancellationToken
-#endif
-			);
+		using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
 		return await _parser.ParseAsync(stream, cancellationToken);
 	}
 }

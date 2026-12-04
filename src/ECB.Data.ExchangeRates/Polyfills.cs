@@ -21,14 +21,17 @@
 // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 // OTHER DEALINGS IN THE SOFTWARE.
 
-#if !NETSTANDARD2_1 && !NET5_0_OR_GREATER
+#if !NET5_0_OR_GREATER
 using System.Runtime.CompilerServices;
+#if !NETSTANDARD2_1 && !NET5_0_OR_GREATER
 using System.Xml.Linq;
+#endif
 
 namespace ECB.Data.ExchangeRates;
 
 internal static class Polyfills
 {
+#if !NETSTANDARD2_1 && !NET5_0_OR_GREATER
 	extension(XDocument)
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -47,5 +50,18 @@ internal static class Polyfills
 			return dictionary.TryGetValue(key, out var value) ? value : default;
 		}
 	}
+#endif
+
+#if !NET5_0_OR_GREATER
+	extension(HttpContent httpContent)
+	{
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public async Task<Stream> ReadAsStreamAsync(CancellationToken cancellationToken)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			return await httpContent.ReadAsStreamAsync();
+		}
+	}
+#endif
 }
 #endif
