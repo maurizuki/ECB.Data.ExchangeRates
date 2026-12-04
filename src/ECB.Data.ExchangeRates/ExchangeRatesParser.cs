@@ -68,7 +68,7 @@ public class ExchangeRatesParser : IExchangeRatesParser, IAsyncExchangeRatesPars
 		}
 		catch (XmlException e)
 		{
-			if (e.LineNumber == 0 && e.LinePosition == 0) return [];
+			if (e is { LineNumber: 0, LinePosition: 0 }) return [];
 			throw;
 		}
 
@@ -99,7 +99,6 @@ public class ExchangeRatesParser : IExchangeRatesParser, IAsyncExchangeRatesPars
 	/// </exception>
 	public async Task<IEnumerable<ExchangeRate>> ParseAsync(Stream stream, CancellationToken cancellationToken)
 	{
-#if NETSTANDARD2_1 || NET5_0_OR_GREATER
 		XDocument document;
 		try
 		{
@@ -107,15 +106,11 @@ public class ExchangeRatesParser : IExchangeRatesParser, IAsyncExchangeRatesPars
 		}
 		catch (XmlException e)
 		{
-			if (e.LineNumber == 0 && e.LinePosition == 0) return [];
+			if (e is { LineNumber: 0, LinePosition: 0 }) return [];
 			throw;
 		}
 
 		return Parse(document);
-#else
-		cancellationToken.ThrowIfCancellationRequested();
-		return Parse(stream);
-#endif
 	}
 
 	private static IEnumerable<ExchangeRate> Parse(XDocument document)
@@ -179,13 +174,3 @@ public class ExchangeRatesParser : IExchangeRatesParser, IAsyncExchangeRatesPars
 			);
 	}
 }
-
-#if !NETSTANDARD2_1 && !NET5_0_OR_GREATER
-internal static class Extensions
-{
-	public static TValue? GetValueOrDefault<TKey, TValue>(this IReadOnlyDictionary<TKey, TValue> dictionary, TKey key)
-	{
-		return dictionary.TryGetValue(key, out var value) ? value : default;
-	}
-}
-#endif
