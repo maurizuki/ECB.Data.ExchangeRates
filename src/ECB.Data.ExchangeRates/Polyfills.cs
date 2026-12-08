@@ -21,7 +21,8 @@
 // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 // OTHER DEALINGS IN THE SOFTWARE.
 
-#if !NET5_0_OR_GREATER
+#if !NET6_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 #if !NETSTANDARD2_1 && !NET5_0_OR_GREATER
 using System.Xml.Linq;
@@ -31,7 +32,7 @@ namespace ECB.Data.ExchangeRates;
 
 internal static class Polyfills
 {
-#if !NETSTANDARD2_1 && !NET5_0_OR_GREATER
+#if !NETSTANDARD2_1 && !NETCOREAPP2_0_OR_GREATER
 	extension(XDocument)
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -60,6 +61,21 @@ internal static class Polyfills
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			return await httpContent.ReadAsStreamAsync();
+		}
+	}
+#endif
+
+#if !NET6_0_OR_GREATER
+	extension(ArgumentNullException)
+	{
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static void ThrowIfNull(
+			[NotNull] object? argument,
+			[CallerArgumentExpression(nameof(argument))]
+			string? paramName = null
+		)
+		{
+			if (argument is null) throw new ArgumentNullException(paramName);
 		}
 	}
 #endif

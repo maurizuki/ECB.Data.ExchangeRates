@@ -185,7 +185,7 @@ public class ExchangeRatesClient : HttpClient
 	///	</exception>
 	public async Task<IEnumerable<ExchangeRate>> GetDailyAverageRatesAsync(string[] currencies, CancellationToken cancellationToken)
 	{
-		if (currencies == null) throw new ArgumentNullException(nameof(currencies));
+		ArgumentNullException.ThrowIfNull(currencies);
 		return await GetExchangeRatesAsync(MeasurementFrequencyDaily, currencies, "&lastNObservations=1", cancellationToken);
 	}
 
@@ -292,12 +292,7 @@ public class ExchangeRatesClient : HttpClient
 	///	</exception>
 	public async Task<IEnumerable<ExchangeRate>> GetDailyAverageRatesAsync(DateTime startDate, DateTime endDate, string[] currencies, CancellationToken cancellationToken)
 	{
-#if NET8_0_OR_GREATER
-		ArgumentNullException.ThrowIfNull(currencies);		
-#else
-		if (currencies == null) throw new ArgumentNullException(nameof(currencies));
-#endif
-
+		ArgumentNullException.ThrowIfNull(currencies);
 		return await GetExchangeRatesAsync(MeasurementFrequencyDaily, currencies, $"&startPeriod={startDate:yyyy-MM-dd}&endPeriod={endDate:yyyy-MM-dd}", cancellationToken);
 	}
 
@@ -418,11 +413,7 @@ public class ExchangeRatesClient : HttpClient
 	///	</exception>
 	public async Task<IEnumerable<ExchangeRate>> GetMonthlyAverageRatesAsync(int startMonth, int startYear, int endMonth, int endYear, string[] currencies, CancellationToken cancellationToken)
 	{
-#if NET8_0_OR_GREATER
-		ArgumentNullException.ThrowIfNull(currencies);		
-#else
-		if (currencies == null) throw new ArgumentNullException(nameof(currencies));
-#endif
+		ArgumentNullException.ThrowIfNull(currencies);
 		return await GetExchangeRatesAsync(MeasurementFrequencyMonthly, currencies, $"&startPeriod={startYear:D4}-{startMonth:D2}&endPeriod={endYear:D4}-{endMonth:D2}", cancellationToken);
 	}
 
@@ -529,12 +520,7 @@ public class ExchangeRatesClient : HttpClient
 	///	</exception>
 	public async Task<IEnumerable<ExchangeRate>> GetAnnualAverageRatesAsync(int startYear, int endYear, string[] currencies, CancellationToken cancellationToken)
 	{
-#if NET8_0_OR_GREATER
 		ArgumentNullException.ThrowIfNull(currencies);
-#else
-		if (currencies == null) throw new ArgumentNullException(nameof(currencies));
-#endif
-
 		return await GetExchangeRatesAsync(MeasurementFrequencyAnnual, currencies, $"&startPeriod={startYear:D4}&endPeriod={endYear:D4}", cancellationToken);
 	}
 
