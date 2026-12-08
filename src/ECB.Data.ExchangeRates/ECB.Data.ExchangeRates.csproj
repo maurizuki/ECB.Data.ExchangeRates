@@ -22,8 +22,9 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <Description>Provides access to the EXR Dataflow (currency exchange rates) of ECB Data Portal web services (https://data.ecb.europa.eu).</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Added symbol package and Source Link</PackageReleaseNotes>
-    <Version>2.2.0</Version>
+    <PackageReleaseNotes>- Bump dependencies
+- Use polyfills to improve code readability</PackageReleaseNotes>
+    <Version>2.3.0-rc.1</Version>
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
   </PropertyGroup>
 
