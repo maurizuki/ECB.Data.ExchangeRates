@@ -34,7 +34,7 @@
   </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" PrivateAssets="All" Condition="$(TargetFramework.StartsWith('netstandard')) OR $(TargetFramework) == 'net5.0' OR $(TargetFramework) == 'net6.0'" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" Condition="$(TargetFramework.StartsWith('netstandard')) OR $(TargetFramework) == 'net5.0' OR $(TargetFramework) == 'net6.0'" />
         <PackageReference Include="PolySharp" Version="1.17.1" Condition="$(TargetFramework.StartsWith('netstandard')) OR $(TargetFramework) == 'net5.0'">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
